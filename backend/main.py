@@ -224,7 +224,7 @@ def set_tag_(req: SetTagRequest, current_user: Annotated[User, Depends(get_curre
 @app.post("/set-favorite", response_model=dict)
 def set_favorite_(req: SetFavoriteRequest, current_user: Annotated[User, Depends(get_current_user)], data: AppState = Depends(get_app_state)):
     """メディアのお気に入り情報を変更するエンドポイント"""
-    if not is_admin:
+    if not current_user.is_admin:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Not enough permissions",
