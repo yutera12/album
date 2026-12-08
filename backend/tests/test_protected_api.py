@@ -11,6 +11,8 @@ GET_ENDPOINTS = [
     "/tag-list",
     "/birthdays",
     "/year-month-map",
+    "/media/photo/test-id",
+    "/thumbnail/photo/test-id",
 ]
 
 POST_ENDPOINTS = [

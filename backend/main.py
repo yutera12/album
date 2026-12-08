@@ -249,7 +249,13 @@ def set_favorite_(req: SetFavoriteRequest, current_user: Annotated[User, Depends
 # メディア
 # --------
 @app.get("/media/{media_type}/{id}")
-def get_media(response: Response, media_type: Literal["video", "photo"], id: str, data: AppState = Depends(get_app_state)):
+def get_media(
+    response: Response,
+    media_type: Literal["video", "photo"],
+    id: str,
+    _: Annotated[User, Depends(get_current_user)],
+    data: AppState = Depends(get_app_state),
+):
     """メディアを取得するエンドポイント"""
     response.headers["Cache-Control"] = "private, max-age=86400"    # 
     target_data = {
@@ -266,7 +272,13 @@ def get_media(response: Response, media_type: Literal["video", "photo"], id: str
 
 
 @app.get("/thumbnail/{media_type}/{id}")
-def get_thumbnail(response: Response, media_type: Literal["video", "photo"], id: str, data: AppState = Depends(get_app_state)):
+def get_thumbnail(
+    response: Response,
+    media_type: Literal["video", "photo"],
+    id: str,
+    _: Annotated[User, Depends(get_current_user)],
+    data: AppState = Depends(get_app_state),
+):
     """サムネイルを取得するエンドポイント"""
     response.headers["Cache-Control"] = "private, max-age=86400"
 

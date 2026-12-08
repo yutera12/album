@@ -1,5 +1,6 @@
 import { Component, input, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { BlobSrcDirective } from "@/directives/blob-src.directive";
 import { Media } from '@/models/media'
 import { environment } from '@/../environment'
 import { NavigationService } from "@/services/navigation.service";
@@ -10,7 +11,7 @@ import { AuthService } from "@/services/auth.service"
 @Component({
   selector: "app-grid",
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, BlobSrcDirective],
   templateUrl: "./grid.component.html",
   styleUrl: './grid.component.scss'
 })

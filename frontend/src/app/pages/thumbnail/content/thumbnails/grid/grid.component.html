@@ -12,7 +12,7 @@
       <!-- サムネイル画像 -->
       <img
         loading="lazy"
-        [src]="src(item)"
+        [appBlobSrc]="src(item)"
         class="grid-img"
         (click)="onImageClick(item.id, item.title)"
       >
